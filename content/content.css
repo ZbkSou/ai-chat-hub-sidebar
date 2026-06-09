@@ -1,0 +1,59 @@
+#ai-chat-hub-bookmark-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 20px;
+}
+
+#ai-chat-hub-bookmark-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.6);
+}
+
+#ai-chat-hub-bookmark-btn:active {
+  transform: scale(0.95);
+}
+
+#ai-chat-hub-bookmark-btn.hidden {
+  display: none;
+}
+
+#ai-chat-hub-bookmark-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* 收藏成功提示 */
+#ai-chat-hub-toast {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  background: #10b981;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 999999;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+#ai-chat-hub-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}

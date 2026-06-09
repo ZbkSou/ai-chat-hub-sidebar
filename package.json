@@ -1,0 +1,13 @@
+{
+  "name": "ai-chat-hub-sidebar",
+  "version": "1.0.0",
+  "description": "跨平台AI对话收藏与管理侧边栏",
+  "scripts": {
+    "build": "web-ext build --overwrite-dest",
+    "lint": "web-ext lint",
+    "start": "web-ext run"
+  },
+  "devDependencies": {
+    "web-ext": "^8.0.0"
+  }
+}

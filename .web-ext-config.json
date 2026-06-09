@@ -1,0 +1,18 @@
+{
+  "sourceDir": ".",
+  "artifactsDir": "web-ext-artifacts",
+  "ignoreFiles": [
+    "package.json",
+    "package-lock.json",
+    "node_modules",
+    ".web-ext-config.*",
+    "web-ext-artifacts",
+    "chatbook.md",
+    "README.md",
+    "icons/generate.html",
+    "chatFileMaterial",
+    ".git",
+    ".gitignore",
+    "content/adapters"
+  ]
+}
