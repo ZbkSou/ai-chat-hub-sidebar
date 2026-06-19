@@ -1,7 +1,7 @@
 {
   "name": "ai-chat-hub-sidebar",
   "version": "1.0.0",
-  "description": "跨平台AI对话收藏与管理侧边栏",
+  "description": "Cross-platform AI chat bookmark manager with sidebar for ChatGPT, Gemini, DeepSeek, Doubao",
   "scripts": {
     "build": "web-ext build --overwrite-dest",
     "lint": "web-ext lint",

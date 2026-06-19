@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "AI Chat Hub 侧边栏",
+    "description": "扩展名称"
+  },
+  "extDescription": {
+    "message": "跨平台AI对话收藏与管理工具。支持ChatGPT、Gemini、DeepSeek、豆包等主流AI平台，一键收藏对话内容，文件夹分类整理，侧边栏快速访问。提供拖拽排序、数据导入导出备份等功能，让您的AI对话记录井然有序。",
+    "description": "扩展描述，用于Chrome Web Store展示"
+  }
+}

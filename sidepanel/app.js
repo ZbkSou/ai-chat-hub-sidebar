@@ -14,16 +14,24 @@ class App {
   }
 
   async init() {
-    await storage.init();
-    this.dragManager = new DragManager(this);
-    this.dragManager.init();
-    this.bindEvents();
+    try {
+      await storage.init();
+      this.dragManager = new DragManager(this);
+      this.dragManager.init();
+      this.bindEvents();
 
-    // 处理待保存的收藏队列
-    await this.processPendingBookmarks();
+      // 先加载已有数据，再处理pending队列（去重需要已有数据）
+      await this.loadData();
+      await this.processPendingBookmarks();
 
-    await this.loadData();
-    this.render();
+      // 处理完pending后重新加载（可能有新增）
+      await this.loadData();
+      this.render();
+    } catch (err) {
+      console.error('[AIChatHub] init error:', err);
+      const content = document.getElementById('content');
+      content.innerHTML = `<div class="empty-state"><div class="empty-state-text">加载出错：${err.message}</div></div>`;
+    }
 
     // 监听来自background的消息
     chrome.storage.onChanged.addListener((changes) => {
@@ -36,16 +44,19 @@ class App {
   async processPendingBookmarks() {
     return new Promise((resolve) => {
       chrome.storage.local.get(['pendingBookmarks'], async (result) => {
-        const queue = result.pendingBookmarks || [];
-        if (queue.length > 0) {
-          for (const bookmark of queue) {
-            const exists = this.bookmarks.some(b => b.url === bookmark.url);
-            if (!exists) {
-              await storage.addBookmark(bookmark);
+        try {
+          const queue = result.pendingBookmarks || [];
+          if (queue.length > 0) {
+            for (const bookmark of queue) {
+              const exists = this.bookmarks.some(b => b.url === bookmark.url);
+              if (!exists) {
+                await storage.addBookmark(bookmark);
+              }
             }
+            chrome.storage.local.remove('pendingBookmarks');
           }
-          // 清空队列
-          chrome.storage.local.remove('pendingBookmarks');
+        } catch (err) {
+          console.error('[AIChatHub] processPendingBookmarks error:', err);
         }
         resolve();
       });
@@ -84,8 +95,14 @@ class App {
   }
 
   async loadData() {
-    this.folders = await storage.getAllFolders();
-    this.bookmarks = await storage.getAllBookmarks();
+    try {
+      this.folders = await storage.getAllFolders();
+      this.bookmarks = await storage.getAllBookmarks();
+    } catch (err) {
+      console.error('[AIChatHub] loadData error:', err);
+      this.folders = [];
+      this.bookmarks = [];
+    }
   }
 
   render() {

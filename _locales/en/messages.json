@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "AI Chat Hub Sidebar",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Cross-platform AI chat bookmark manager for ChatGPT, Gemini, DeepSeek, and Doubao. One-click save your AI conversations, organize with folders, and access quickly via the sidebar. Features drag-and-drop sorting, import/export data backup, and more to keep your AI chat history organized.",
+    "description": "Extension description for Chrome Web Store listing"
+  }
+}
